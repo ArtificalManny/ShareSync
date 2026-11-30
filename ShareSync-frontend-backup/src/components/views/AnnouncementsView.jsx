@@ -4050,6 +4050,22 @@ export default function AnnouncementsView({ projectId, readOnly = false }) {
             border-color: #334155 !important;
           }
 
+          /* Mobile expanded video layout isolation R2.2E4 */
+          html body .announcement-card [data-os-ann-r2="video-card"] > video.block {
+            padding: 0 !important;
+            border-width: 0 !important;
+            background-color: #0b0f19 !important;
+          }
+          html:is(.dark, [data-theme="dark"]) body .announcement-card [data-os-ann-r2="video-card"] > video.block {
+            background-color: #080b12 !important;
+          }
+
+          /* Mobile expanded video color scheme R2.2 */
+          html:is(.dark, [data-theme="dark"]) .announcement-card [data-os-ann-r2="video-card"] > video {
+            background: #080b12 !important;
+            color-scheme: dark;
+          }
+
           html:is(.dark, [data-theme="dark"]) .announcement-card [data-os-ann-r2="video-button"] {
             background: transparent !important;
             color: #e2e8f0 !important;

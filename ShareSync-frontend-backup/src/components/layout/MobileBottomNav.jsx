@@ -43,7 +43,7 @@ export default function MobileBottomNav({
     <nav
       data-mobile-bottom-nav="true"
       className={`
-        fixed bottom-0 left-0 right-0 z-[80] overflow-hidden md:hidden
+        fixed bottom-0 left-0 right-0 z-[80] overflow-hidden min-[901px]:hidden
         border-t border-slate-900/10 dark:border-white/10
         bg-white/72 text-slate-700
         dark:bg-[#0b0d16]/78 dark:text-white
@@ -54,6 +54,23 @@ export default function MobileBottomNav({
         ${className}
       `}
     >
+      <style>{`
+        /* Mobile navigation R1.5D-B2: align with the app shell and center Create. */
+        @media (max-width: 900px) {
+          [data-mobile-app-shell="true"] [data-mobile-bottom-nav="true"] {
+            display: block !important;
+          }
+          [data-mobile-app-shell="true"] [data-mobile-bottom-nav="true"] [data-mobile-nav-button="create"] {
+            left: 0 !important;
+            right: auto !important;
+            margin-inline: auto !important;
+            justify-self: center !important;
+            width: 44px !important;
+            min-width: 44px !important;
+            max-width: 44px !important;
+          }
+        }
+      `}</style>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.42),rgba(255,255,255,0.08))] dark:bg-[linear-gradient(to_bottom,rgba(255,255,255,0.06),rgba(255,255,255,0.015))]" />
 
       <div
@@ -72,7 +89,7 @@ export default function MobileBottomNav({
                   type="button"
                   onClick={() => handleTabPress(tab)}
                   data-mobile-nav-button="create"
-                  className="relative left-[18px] mx-auto grid h-11 w-11 appearance-none place-items-center rounded-2xl border-0 bg-[linear-gradient(135deg,#8b5cf6_0%,#d946ef_52%,#38bdf8_100%)] p-0 text-white shadow-[0_8px_20px_rgba(124,58,237,0.30)] ring-1 ring-white/70 transition duration-150 active:scale-95 dark:ring-white/15"
+                  className="relative mx-auto grid h-11 w-11 appearance-none place-items-center rounded-2xl border-0 bg-[linear-gradient(135deg,#8b5cf6_0%,#d946ef_52%,#38bdf8_100%)] p-0 text-white shadow-[0_8px_20px_rgba(124,58,237,0.30)] ring-1 ring-white/70 transition duration-150 active:scale-95 dark:ring-white/15"
                   aria-label={tab.label}
                 >
                   <Icon className="h-6 w-6" strokeWidth={2.5} />

@@ -771,7 +771,7 @@ function MessageBubble({
         <div className={'flex flex-col ' + (isOwn ? 'items-end' : 'items-start')}>
           <div className={'flex items-center gap-2 mb-1 ' + (isOwn ? 'flex-row-reverse' : 'flex-row')}>
             <span className="text-[11px] font-medium text-slate-700 dark:text-white/70">{name}</span>
-            <span className="text-[10px] text-slate-400 dark:text-white/30">{timeAgo(msg.createdAt)}</span>
+            <span data-os-r24="message-timestamp" className="text-[10px] text-slate-400 dark:text-white/30">{timeAgo(msg.createdAt)}</span>
 
             {canConvert ? (
               <div className="relative">
@@ -1634,7 +1634,7 @@ function ConversationPanel({
               </>
             ) : null}
           </div>
-          <p className="text-[11px] text-slate-400 dark:text-white/30">
+          <p className="text-[11px] text-slate-400 dark:text-white/30" data-mobile-r13="secondary">
             {participantCount} member{participantCount === 1 ? '' : 's'}
             {threadLocked ? ' • Locked' : ''}
           </p>
@@ -2957,7 +2957,7 @@ export default function ThreadsView({
   const regularThreads = filtered.filter(t => !t.isPinned);
 
   return (
-    <section className="team room-visual-scope relative mx-auto max-w-[1600px] px-2 py-3 pb-8 sm:px-6 sm:py-5 sm:pb-10 lg:px-10">
+    <section className="team room-visual-scope relative mx-auto max-w-[1600px] px-2 py-3 pb-8 sm:px-6 sm:py-5 sm:pb-10 lg:px-10" data-mobile-r13-scope="threads">
       <style className="team room-visual-strike-style">{`
         .team.room-visual-scope {
           --team room-purple: #7c3aed;
@@ -3699,6 +3699,31 @@ export default function ThreadsView({
           `}
         </style>
 
+      <style data-mobile-r13-style="threads">{`
+          /* OPENSHARE MOBILE DARK MODE R1.3 */
+          html.dark [data-mobile-r13-scope="threads"] [data-mobile-r13="violet"] {
+            background: #30234f !important;
+            color: #e9ddff !important;
+            -webkit-text-fill-color: #e9ddff !important;
+            border-color: #9674d4 !important;
+          }
+          html.dark [data-mobile-r13-scope="threads"] [data-mobile-r13="cyan"] {
+            background: #10343f !important;
+            color: #b5f5ff !important;
+            -webkit-text-fill-color: #b5f5ff !important;
+            border-color: #3c8b9d !important;
+          }
+          html.dark [data-mobile-r13-scope="threads"] [data-mobile-r13="emerald"] {
+            background: #123b32 !important;
+            color: #b7f7d9 !important;
+            -webkit-text-fill-color: #b7f7d9 !important;
+            border-color: #438e72 !important;
+          }
+          html.dark [data-mobile-r13-scope="threads"] [data-mobile-r13="secondary"] {
+            color: #c3cfdf !important;
+            -webkit-text-fill-color: #c3cfdf !important;
+          }
+      `}</style>
         <div
           className="team team-room-readable-v1 room-holo-shell relative overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white/90 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#111113]/90 dark:shadow-black/30 sm:rounded-[2.25rem]"
           data-team-room-mode={activeThread ? "thread" : "directory"}
@@ -3723,16 +3748,16 @@ export default function ThreadsView({
                     Team Room
                   </h2>
 
-                  <span className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]">
+                  <span className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]" data-mobile-r13="violet">
                     Signal Room
                   </span>
 
-                  <span className="rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-cyan-700 dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-200 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]">
+                  <span className="rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-cyan-700 dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-200 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]" data-mobile-r13="cyan">
                     Team Threads
                   </span>
                 </div>
 
-                <p className="max-w-2xl text-xs font-medium leading-5 text-slate-600 dark:text-zinc-400 sm:text-sm sm:leading-6">
+                <p className="max-w-2xl text-xs font-medium leading-5 text-slate-600 dark:text-zinc-400 sm:text-sm sm:leading-6" data-mobile-r13="secondary">
                   Centralize decisions, questions, and project context so the team can move from one shared room.
                 </p>
               </div>
@@ -3743,7 +3768,7 @@ export default function ThreadsView({
                 {threads.length} thread{threads.length === 1 ? '' : 's'}
               </div>
 
-              <div className="shrink-0 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-700 shadow-sm dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-200 sm:px-4 sm:py-2.5 sm:text-sm">
+              <div className="shrink-0 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-700 shadow-sm dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-200 sm:px-4 sm:py-2.5 sm:text-sm" data-mobile-r13="emerald">
                 {projectMembers.length} member{projectMembers.length === 1 ? '' : 's'}
               </div>
 

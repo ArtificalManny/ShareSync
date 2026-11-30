@@ -14,6 +14,7 @@ import {
 import { createPortal } from 'react-dom';
 
 import { submitFeedback } from '../../api/feedback';
+import { useMobileUtilityAction } from '../layout/MobileUtilitiesContext';
 
 // pilot-feedback-ui-v1
 
@@ -152,6 +153,10 @@ export default function PilotFeedback({
     setError('');
     setOpen(true);
   };
+
+  const mobileManaged = useMobileUtilityAction('feedback', () => {
+    if (!open) openFeedback();
+  }, variant === 'floating');
 
   const closeFeedback = () => {
     if (status !== 'submitting') {
@@ -538,7 +543,7 @@ export default function PilotFeedback({
 
   return (
     <>
-      {trigger}
+      {!mobileManaged && trigger}
       {modal}
     </>
   );

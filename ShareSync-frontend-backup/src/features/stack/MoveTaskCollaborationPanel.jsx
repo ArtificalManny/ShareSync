@@ -1201,7 +1201,72 @@ export default function MoveTaskCollaborationPanel({
     Boolean(deletingAttachmentId);
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/10 dark:bg-black/15">
+    <section data-mobile-r14c-scope="move" className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 dark:border-white/10 dark:bg-black/15">
+      <style data-mobile-r14c-style="move">{`
+/* OpenShare mobile dark mode R1.4C */
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="link"].move-detail-attachment-action--fuchsia.move-detail-attachment-action {
+  background-color: #49264c !important;
+  background-image: none !important;
+  color: #f5d0fe !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #c084cf !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="link"].move-detail-attachment-action--fuchsia.move-detail-attachment-action:hover:not(:disabled) {
+  background-color: #5b335f !important;
+  background-image: none !important;
+  color: #f5d0fe !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #c084cf !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="link"].move-detail-attachment-action--fuchsia.move-detail-attachment-action:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="upload"].move-detail-attachment-action--violet.move-detail-attachment-action {
+  background-color: #30264f !important;
+  background-image: none !important;
+  color: #ede9fe !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #9674d4 !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="upload"].move-detail-attachment-action--violet.move-detail-attachment-action:hover:not(:disabled) {
+  background-color: #44336b !important;
+  background-image: none !important;
+  color: #ede9fe !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #9674d4 !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="upload"].move-detail-attachment-action--violet.move-detail-attachment-action:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="picker"] {
+  background-color: #171b29 !important;
+  background-image: none !important;
+  border-color: #64748b !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="search"] {
+  background-color: #1e293b !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #64748b !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="search"]::placeholder {
+  color: #aebed2 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="search"]::placeholder {
+  opacity: 1 !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="search"]:focus {
+  border-color: #c4b5fd !important;
+}
+html.dark [data-mobile-r14c-scope="move"] [data-mobile-r14c-part="search"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+`}</style>
       <header className="flex items-center justify-between gap-4 border-b border-slate-200 px-4 py-4 dark:border-white/10">
         <div>
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.15em] text-slate-600 dark:text-zinc-200">
@@ -1267,7 +1332,7 @@ export default function MoveTaskCollaborationPanel({
                   collaborationBusy ||
                   !projectId
                 }
-                className="move-detail-attachment-action move-detail-attachment-action--fuchsia inline-flex items-center justify-center gap-2 rounded-xl border border-fuchsia-200 bg-fuchsia-50 px-3 py-2 text-xs font-black text-fuchsia-700 transition hover:border-fuchsia-300 hover:bg-fuchsia-100 disabled:cursor-not-allowed disabled:opacity-50 dark:!border-fuchsia-500/25 dark:!bg-fuchsia-500/10 dark:!text-fuchsia-200 dark:hover:!bg-fuchsia-500/15"
+                data-mobile-r14c-part="link" className="move-detail-attachment-action move-detail-attachment-action--fuchsia inline-flex items-center justify-center gap-2 rounded-xl border border-fuchsia-200 bg-fuchsia-50 px-3 py-2 text-xs font-black text-fuchsia-700 transition hover:border-fuchsia-300 hover:bg-fuchsia-100 disabled:cursor-not-allowed disabled:opacity-50 dark:!border-fuchsia-500/25 dark:!bg-fuchsia-500/10 dark:!text-fuchsia-200 dark:hover:!bg-fuchsia-500/15"
                 aria-expanded={filePickerOpen}
                 aria-controls="move-project-file-picker"
               >
@@ -1281,7 +1346,7 @@ export default function MoveTaskCollaborationPanel({
                   fileInputRef.current?.click()
                 }
                 disabled={collaborationBusy}
-                className="move-detail-attachment-action move-detail-attachment-action--violet inline-flex items-center justify-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 transition hover:border-violet-300 hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:!border-violet-500/25 dark:!bg-violet-500/10 dark:!text-violet-200 dark:hover:!bg-violet-500/15"
+                data-mobile-r14c-part="upload" className="move-detail-attachment-action move-detail-attachment-action--violet inline-flex items-center justify-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-black text-violet-700 transition hover:border-violet-300 hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:!border-violet-500/25 dark:!bg-violet-500/10 dark:!text-violet-200 dark:hover:!bg-violet-500/15"
               >
                 {uploadingAttachment ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -1304,7 +1369,7 @@ export default function MoveTaskCollaborationPanel({
           {filePickerOpen ? (
             <div
               id="move-project-file-picker"
-              className="mt-3 overflow-hidden rounded-2xl border border-fuchsia-200 bg-white shadow-sm dark:border-fuchsia-500/20 dark:bg-[#17171c]"
+              data-mobile-r14c-part="picker" className="mt-3 overflow-hidden rounded-2xl border border-fuchsia-200 bg-white shadow-sm dark:border-fuchsia-500/20 dark:bg-[#17171c]"
             >
               <div className="flex items-center gap-2 border-b border-slate-200 p-3 dark:border-white/10">
                 <div className="relative min-w-0 flex-1">
@@ -1319,7 +1384,7 @@ export default function MoveTaskCollaborationPanel({
                       )
                     }
                     placeholder="Search project Files…"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                    data-mobile-r14c-part="search" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-fuchsia-400 focus:ring-4 focus:ring-fuchsia-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
                   />
                 </div>
 

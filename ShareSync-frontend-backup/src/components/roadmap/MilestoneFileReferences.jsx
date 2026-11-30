@@ -471,7 +471,7 @@ export default function MilestoneFileReferences({
 
   return (
     <div
-      className="
+      data-mobile-r14c-scope="files" className="
         mt-4 rounded-2xl
         border border-slate-200/80
         bg-slate-50/80 p-3
@@ -485,6 +485,93 @@ export default function MilestoneFileReferences({
         event.stopPropagation()
       }
     >
+      <style data-mobile-r14c-style="files">{`
+/* OpenShare mobile dark mode R1.4C */
+html.dark [data-mobile-r14c-scope="files"] {
+  background-color: #111b2a !important;
+  background-image: none !important;
+  border-color: #475569 !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="label"] {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="count"] {
+  background-color: #263449 !important;
+  background-image: none !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="count"] {
+  box-shadow: none !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="link"] {
+  background-color: #164052 !important;
+  background-image: none !important;
+  color: #a5f3fc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #4b9bae !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="link"]:hover:not(:disabled) {
+  background-color: #205569 !important;
+  background-image: none !important;
+  color: #cffafe !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #67e8f9 !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="link"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="row"] {
+  background-color: #1e293b !important;
+  background-image: none !important;
+  border-color: #475569 !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="title"] {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="secondary"] {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="picker"] {
+  background-color: #101827 !important;
+  background-image: none !important;
+  border-color: #475569 !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="search"] {
+  background-color: #1e293b !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #64748b !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="search"]::placeholder {
+  color: #aebed2 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="search"]::placeholder {
+  opacity: 1 !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="search"]:focus {
+  border-color: #67e8f9 !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="search"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="choice"]:hover:not(:disabled) {
+  background-color: #164052 !important;
+  background-image: none !important;
+  border-color: #4b9bae !important;
+}
+html.dark [data-mobile-r14c-scope="files"] [data-mobile-r14c-part="choice"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+`}</style>
       <div className="
         flex items-center
         justify-between gap-3
@@ -499,7 +586,7 @@ export default function MilestoneFileReferences({
             dark:text-cyan-300
           " />
 
-          <span className="
+          <span data-mobile-r14c-part="label" className="
             text-[10px] font-bold
             uppercase tracking-wider
             text-slate-500
@@ -508,7 +595,7 @@ export default function MilestoneFileReferences({
             Files
           </span>
 
-          <span className="
+          <span data-mobile-r14c-part="count" className="
             rounded-full bg-white
             px-2 py-0.5
             text-[10px] font-bold
@@ -535,7 +622,7 @@ export default function MilestoneFileReferences({
               );
               setActionError("");
             }}
-            className="
+            data-mobile-r14c-part="link" className="
               inline-flex items-center
               gap-1.5 rounded-xl
               border border-cyan-200
@@ -575,7 +662,7 @@ export default function MilestoneFileReferences({
             return (
               <div
                 key={file.fileId}
-                className="
+                data-mobile-r14c-part="row" className="
                   flex min-w-0
                   items-center gap-2
                   rounded-xl
@@ -594,7 +681,7 @@ export default function MilestoneFileReferences({
                 <div className="
                   min-w-0 flex-1
                 ">
-                  <p className="
+                  <p data-mobile-r14c-part="title" className="
                     truncate text-xs
                     font-semibold
                     text-slate-800
@@ -603,7 +690,7 @@ export default function MilestoneFileReferences({
                     {file.fileName}
                   </p>
 
-                  <p className="
+                  <p data-mobile-r14c-part="secondary" className="
                     truncate text-[10px]
                     text-slate-500
                     dark:text-zinc-400
@@ -688,7 +775,7 @@ export default function MilestoneFileReferences({
           })}
         </div>
       ) : (
-        <p className="
+        <p data-mobile-r14c-part="secondary" className="
           mt-2 text-[11px]
           text-slate-500
           dark:text-zinc-400
@@ -708,7 +795,7 @@ export default function MilestoneFileReferences({
       ) : null}
 
       {pickerOpen && editable ? (
-        <div className="
+        <div data-mobile-r14c-part="picker" className="
           mt-3 rounded-xl
           border border-cyan-200/80
           bg-white p-2.5
@@ -732,7 +819,7 @@ export default function MilestoneFileReferences({
                 )
               }
               placeholder="Search project Files..."
-              className="
+              data-mobile-r14c-part="search" className="
                 w-full rounded-xl
                 border border-slate-200
                 bg-slate-50 py-2
@@ -751,7 +838,7 @@ export default function MilestoneFileReferences({
           </div>
 
           {loadingFiles ? (
-            <div className="
+            <div data-mobile-r14c-part="secondary" className="
               flex items-center
               justify-center gap-2
               py-5 text-xs
@@ -806,7 +893,7 @@ export default function MilestoneFileReferences({
                       onClick={() =>
                         handleLink(file)
                       }
-                      className="
+                      data-mobile-r14c-part="choice" className="
                         flex w-full
                         items-center gap-2
                         rounded-xl
@@ -830,7 +917,7 @@ export default function MilestoneFileReferences({
                       <span className="
                         min-w-0 flex-1
                       ">
-                        <span className="
+                        <span data-mobile-r14c-part="title" className="
                           block truncate
                           text-xs font-semibold
                           text-slate-700
@@ -839,7 +926,7 @@ export default function MilestoneFileReferences({
                           {fileName}
                         </span>
 
-                        <span className="
+                        <span data-mobile-r14c-part="secondary" className="
                           block truncate
                           text-[10px]
                           text-slate-500
@@ -871,7 +958,7 @@ export default function MilestoneFileReferences({
               )}
             </div>
           ) : (
-            <p className="
+            <p data-mobile-r14c-part="secondary" className="
               py-5 text-center
               text-xs text-slate-500
               dark:text-zinc-400

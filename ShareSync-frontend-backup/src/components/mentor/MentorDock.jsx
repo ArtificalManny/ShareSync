@@ -4,6 +4,7 @@ import { Sparkles, Mic, Send, Zap } from "lucide-react";
 import { useToast } from "../../context/ToastContext";
 import { getTodayPlan } from "../../services/planner";
 import { askAiChat } from "../../api/ai";
+import { useMobileUtilityAction } from "../layout/MobileUtilitiesContext";
 
 const MentorDock = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,19 @@ const MentorDock = () => {
 
   const recognitionRef = useRef(null);
   const { addToast } = useToast();
+  const mobileManaged = useMobileUtilityAction('ai', () => setIsOpen(true));
+  const closeRef = useRef(null);
+  const closeMentor = () => {
+    setIsOpen(false);
+    if (mobileManaged) document.querySelector('[data-mobile-utilities-trigger="true"]')?.focus();
+  };
+  useEffect(() => {
+    if (!mobileManaged || !isOpen) return undefined;
+    closeRef.current?.focus();
+    const escape = event => { if (event.key === 'Escape') closeMentor(); };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [mobileManaged, isOpen]);
 
   useEffect(() => {
     if (chatEndRef.current) {
@@ -136,23 +150,24 @@ const MentorDock = () => {
 
   return (
     <>
-      <div className={`mentor-dock ${isOpen ? "open" : ""}`}>
-        <button 
+      <div data-mobile-mentor-managed={mobileManaged ? "true" : undefined}
+        className={`mentor-dock ${isOpen ? "open" : ""}`}>
+        {!mobileManaged && <button
           className={`mentor-toggle mentor-desktop-toggle ${isOpen ? 'active' : ''}`}
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle AI Coach"
         >
           <div className="glow-aura"></div>
           <Sparkles className="sparkle-icon" strokeWidth={2.5} />
-        </button>
+        </button>}
 
-        <div className="mentor-panel">
+        <div className="mentor-panel" aria-hidden={mobileManaged && !isOpen ? true : undefined}>
           <div className="mentor-header">
             <div className="header-title">
               <Sparkles className="w-4 h-4 text-violet-200" />
               <h3>AI Coach</h3>
             </div>
-            <button className="close" onClick={() => setIsOpen(false)}>×</button>
+            <button className="close" ref={closeRef} aria-label="Close AI Coach" onClick={closeMentor}>×</button>
           </div>
 
           <div className="mentor-body">
@@ -340,6 +355,32 @@ const MentorDock = () => {
         @keyframes pulse-mic { 0%, 100% { box-shadow: 0 0 0 0 rgba(236,72,153, 0.3); } 50% { box-shadow: 0 0 0 6px rgba(236,72,153, 0); } }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* R2.1: remove only the launcher; retain the original AI panel and state. */
+        @media (max-width: 900px) {
+          .mentor-dock[data-mobile-mentor-managed="true"]:not(.open) {
+            display: none !important;
+          }
+          .mentor-dock[data-mobile-mentor-managed="true"].open {
+            z-index: 140 !important;
+          }
+          .mentor-dock[data-mobile-mentor-managed="true"] .mentor-panel {
+            position: fixed !important; left: 12px !important; right: 12px !important;
+            bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+            width: auto !important; max-width: none !important;
+            max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 6.5rem) !important;
+            overflow-y: auto !important;
+          }
+          .mentor-dock[data-mobile-mentor-managed="true"] .mentor-body {
+            min-height: 0 !important; height: min(58dvh, 500px) !important;
+            max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 10rem) !important;
+          }
+          .mentor-dock[data-mobile-mentor-managed="true"] .mentor-header .close {
+            min-width: 44px !important; min-height: 44px !important;
+          }
+          .mentor-dock[data-mobile-mentor-managed="true"] .chat-input {
+            min-width: 0 !important; font-size: 16px !important;
+          }
+        }
         /* openshare-native-mentor-position-v1 */
         @media (max-width: 767px) {
           .mentor-dock {

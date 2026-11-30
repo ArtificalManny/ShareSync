@@ -226,7 +226,7 @@ function MiniMemberStack({ members, fallbackCount = 0, color = DEFAULT_COLOR }) 
         return (
           <div
             key={getMemberId(member) || `${memberName}-${idx}`}
-            className="w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-sm flex items-center justify-center text-[10px] font-semibold text-slate-700 bg-slate-100"
+            className="w-8 h-8 rounded-full border-2 border-white overflow-hidden shadow-sm flex items-center justify-center text-[10px] font-semibold text-slate-700 bg-slate-100" data-os-r24={avatar ? undefined : 'member-fallback'}
             title={memberName}
           >
             {avatar ? (
@@ -243,7 +243,7 @@ function MiniMemberStack({ members, fallbackCount = 0, color = DEFAULT_COLOR }) 
       })}
 
       {hiddenCount > 0 && (
-        <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-100 text-slate-500 text-[10px] font-semibold flex items-center justify-center shadow-sm">
+        <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-100 text-slate-500 text-[10px] font-semibold flex items-center justify-center shadow-sm" data-os-r24="member-overflow">
           +{hiddenCount}
         </div>
       )}
@@ -573,6 +573,7 @@ export default function ProjectCardV2({
   return (
     <div
       onClick={handleCardClick}
+      data-os-pc-v3="mission"
       className={`
         project-card-v2-shell group relative overflow-hidden rounded-2xl cursor-pointer flex flex-col justify-between
         bg-white border border-slate-200/90
@@ -592,11 +593,11 @@ export default function ProjectCardV2({
       }}
     >
       <div
-        className="absolute top-0 left-0 right-0 h-1"
+        data-os-pc-v3-accent="true" className="absolute top-0 left-0 right-0 h-1"
         style={{ backgroundColor: color }}
       />
 
-      <div className="p-5">
+      <div data-os-pc-v3-body="true" className="p-5">
         {/* Top row: identity + state */}
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-start gap-3 min-w-0">
@@ -626,42 +627,6 @@ export default function ProjectCardV2({
             {stateMeta.label}
           </div>
         </div>
-
-        {/* Main focus: next move / blocked / ready */}
-        <div
-          className={`
-            project-card-v2-cue project-card-v2-cue-${primaryCue.tone} rounded-xl border p-3.5 mb-4
-            ${primaryCue.tone === 'red'
-              ? 'bg-red-50 border-red-200'
-              : primaryCue.tone === 'violet'
-                ? 'bg-violet-50 border-violet-200'
-                : primaryCue.tone === 'blue'
-                  ? 'bg-blue-50 border-blue-200'
-                  : 'bg-slate-50 border-slate-200'
-            }
-          `}
-        >
-          <div
-            className={`
-              text-[10px] uppercase tracking-[0.14em] mb-1.5 font-semibold
-              ${primaryCue.tone === 'red'
-                ? 'text-red-600'
-                : primaryCue.tone === 'violet'
-                  ? 'text-violet-600'
-                  : primaryCue.tone === 'blue'
-                    ? 'text-blue-600'
-                    : 'text-slate-500'
-              }
-            `}
-          >
-            {primaryCue.label}
-          </div>
-          <div className="text-sm font-medium text-slate-800 leading-5">
-            {primaryCue.value}
-          </div>
-        </div>
-
-        {/* Simplified hierarchy: health → next move → progress */}
 
         {/* project-card-visible-progress-fill-v2 */}
         <div
@@ -732,6 +697,40 @@ export default function ProjectCardV2({
             />
           </div>
         </div>
+
+        {/* Main focus: next move / blocked / ready */}
+        <div
+          className={`
+            project-card-v2-cue project-card-v2-cue-${primaryCue.tone} rounded-xl border p-3.5 mb-4
+            ${primaryCue.tone === 'red'
+              ? 'bg-red-50 border-red-200'
+              : primaryCue.tone === 'violet'
+                ? 'bg-violet-50 border-violet-200'
+                : primaryCue.tone === 'blue'
+                  ? 'bg-blue-50 border-blue-200'
+                  : 'bg-slate-50 border-slate-200'
+            }
+          `}
+        >
+          <div
+            className={`
+              text-[10px] uppercase tracking-[0.14em] mb-1.5 font-semibold
+              ${primaryCue.tone === 'red'
+                ? 'text-red-600'
+                : primaryCue.tone === 'violet'
+                  ? 'text-violet-600'
+                  : primaryCue.tone === 'blue'
+                    ? 'text-blue-600'
+                    : 'text-slate-500'
+              }
+            `}
+          >
+            {primaryCue.label}
+          </div>
+          <div className="text-sm font-medium text-slate-800 leading-5">
+            {primaryCue.value}
+          </div>
+        </div>
       </div>
 
       {/* Footer */}
@@ -761,6 +760,7 @@ export default function ProjectCardV2({
               <button
                 type="button"
                 onClick={handleStartSprint}
+                data-os-pc-v3-sprint="true"
                 className="
                   hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg
                   border border-violet-200 text-violet-700 bg-violet-50

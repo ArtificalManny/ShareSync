@@ -182,7 +182,7 @@ const SortableCheckpointRow = ({
     <div
       ref={setNodeRef}
       style={style}
-      className={`group w-full min-w-0 items-center gap-2 rounded-xl bg-white/85 px-2.5 py-2 text-xs text-slate-700 dark:bg-white/[0.08] dark:text-zinc-200 ${
+      data-mobile-r14c-part="checkpoint-row" className={`group w-full min-w-0 items-center gap-2 rounded-xl bg-white/85 px-2.5 py-2 text-xs text-slate-700 dark:bg-white/[0.08] dark:text-zinc-200 ${
         isEditing
           ? "grid grid-cols-[minmax(0,1fr)_2.75rem_2.75rem] sm:grid-cols-[auto_auto_minmax(0,1fr)_1.5rem_1.5rem]"
           : "flex"
@@ -239,7 +239,7 @@ const SortableCheckpointRow = ({
             }
           }}
           /* openshare-ios-checkpoint-input-v3 */
-          className="col-span-3 h-11 w-full min-w-0 rounded-xl border border-violet-200 bg-white px-3 py-2 text-[16px] text-slate-800 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200/60 sm:col-span-1 sm:h-auto sm:rounded-lg sm:px-2 sm:py-1 sm:text-xs dark:border-violet-400/30 dark:bg-slate-950 dark:text-white dark:focus:ring-violet-400/20"
+          data-mobile-r14c-part="checkpoint-edit" className="col-span-3 h-11 w-full min-w-0 rounded-xl border border-violet-200 bg-white px-3 py-2 text-[16px] text-slate-800 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200/60 sm:col-span-1 sm:h-auto sm:rounded-lg sm:px-2 sm:py-1 sm:text-xs dark:border-violet-400/30 dark:bg-slate-950 dark:text-white dark:focus:ring-violet-400/20"
           aria-label="Edit checkpoint title"
         />
       ) : (
@@ -558,7 +558,7 @@ const MilestoneCard = ({
   return (
     <div
       onClick={handleClick}
-      className={`roadmap-milestone-card
+      data-mobile-r14c-scope="card" className={`roadmap-milestone-card
         group relative overflow-hidden p-5 rounded-[1.5rem] cursor-pointer
         border bg-white text-slate-900 shadow-sm transition-all duration-200
         dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-white dark:shadow-none
@@ -568,8 +568,135 @@ const MilestoneCard = ({
         }
       `}
     >
+      <style data-mobile-r14c-style="card">{`
+/* OpenShare mobile dark mode R1.4C */
+html.dark [data-mobile-r14c-scope="card"].roadmap-milestone-card {
+  background-color: #182233 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #475569 !important;
+}
+html.dark [data-mobile-r14c-scope="card"].roadmap-milestone-card[class~="border-violet-300"] {
+  background-color: #25213b !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #a78bfa !important;
+}
+html.dark [data-mobile-r14c-scope="card"].roadmap-milestone-card:hover {
+  border-color: #a78bfa !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="title"] {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="description"], html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="due"], html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="label"] {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="badge"] {
+  background-color: #263449 !important;
+  background-image: none !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #64748b !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="badge"][class~="bg-emerald-50"] {
+  background-color: #123b32 !important;
+  background-image: none !important;
+  color: #b7f7d9 !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #438e72 !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="badge"][class~="bg-violet-50"] {
+  background-color: #30264f !important;
+  background-image: none !important;
+  color: #ede9fe !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #9674d4 !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="badge"][class~="bg-red-50"] {
+  background-color: #49252d !important;
+  background-image: none !important;
+  color: #fecdd3 !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #be6470 !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="badge"] > span, html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="badge"] > svg {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoints"] {
+  background-color: #111b2a !important;
+  background-image: none !important;
+  border-color: #475569 !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-row"] {
+  background-color: #1e293b !important;
+  background-image: none !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-row"] [class~="line-through"] {
+  color: #b7c5d8 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-input"] {
+  background-color: #101827 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #64748b !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-input"]::placeholder {
+  color: #aebed2 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-input"]::placeholder {
+  opacity: 1 !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-input"]:focus {
+  border-color: #a78bfa !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-input"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-edit"] {
+  background-color: #101827 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: #64748b !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-edit"]::placeholder {
+  color: #aebed2 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-edit"]::placeholder {
+  opacity: 1 !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-edit"]:focus {
+  border-color: #a78bfa !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-edit"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-add"] {
+  background-color: #6d28d9 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.dark [data-mobile-r14c-scope="card"] [data-mobile-r14c-part="checkpoint-add"]:focus-visible {
+  outline: 2px solid #c4b5fd !important;
+  outline-offset: 2px !important;
+}
+`}</style>
       <div className="flex items-start justify-between mb-4">
-        <div className={`
+        <div data-mobile-r14c-part="badge" className={`
           flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium border
           ${statusConfig.bgColor} ${statusConfig.color} ${statusConfig.borderColor}
         `}>
@@ -580,32 +707,32 @@ const MilestoneCard = ({
 
       </div>
 
-      <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-violet-700 dark:group-hover:text-violet-200 transition-colors line-clamp-2">
+      <h3 data-mobile-r14c-part="title" className="text-base font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-violet-700 dark:group-hover:text-violet-200 transition-colors line-clamp-2">
         {title}
       </h3>
 
       {description && (
-        <p className="text-sm text-slate-600 dark:text-zinc-300 line-clamp-2 mb-4">
+        <p data-mobile-r14c-part="description" className="text-sm text-slate-600 dark:text-zinc-300 line-clamp-2 mb-4">
           {description}
         </p>
       )}
 
       {dueLabel && (
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 mb-4">
+        <div data-mobile-r14c-part="due" className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 mb-4">
           <Calendar className="w-3.5 h-3.5" />
           <span>Due {dueLabel}</span>
         </div>
       )}
 
         <div
-          className="mt-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3 shadow-sm shadow-violet-100/40 dark:border-white/[0.12] dark:bg-slate-950/55 dark:shadow-inner dark:shadow-black/20"
+          data-mobile-r14c-part="checkpoints" className="mt-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3 shadow-sm shadow-violet-100/40 dark:border-white/[0.12] dark:bg-slate-950/55 dark:shadow-inner dark:shadow-black/20"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="mb-2 flex items-center justify-between gap-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <span data-mobile-r14c-part="label" className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Checkpoints
             </span>
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+            <span data-mobile-r14c-part="label" className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
               {checkpointSummary}
             </span>
           </div>
@@ -673,11 +800,11 @@ const MilestoneCard = ({
                 value={newCheckpointTitle}
                 onChange={(e) => setNewCheckpointTitle(e.target.value)}
                 placeholder="Add checkpoint..."
-                className="h-11 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[16px] text-slate-700 outline-none placeholder:text-slate-400 focus:border-violet-300 focus:ring-2 focus:ring-violet-200/60 sm:h-auto sm:text-xs dark:border-white/[0.14] dark:bg-slate-950/75 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-300/40 dark:focus:ring-violet-400/15"
+                data-mobile-r14c-part="checkpoint-input" className="h-11 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[16px] text-slate-700 outline-none placeholder:text-slate-400 focus:border-violet-300 focus:ring-2 focus:ring-violet-200/60 sm:h-auto sm:text-xs dark:border-white/[0.14] dark:bg-slate-950/75 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-violet-300/40 dark:focus:ring-violet-400/15"
               />
               <button
                 type="submit"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/25 transition hover:-translate-y-0.5 hover:shadow-violet-500/40 sm:h-8 sm:w-8"
+                data-mobile-r14c-part="checkpoint-add" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/25 transition hover:-translate-y-0.5 hover:shadow-violet-500/40 sm:h-8 sm:w-8"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>

@@ -3685,3 +3685,177 @@ html[data-theme="dark"]
   color: #c4b5fd !important;
   -webkit-text-fill-color: #c4b5fd !important;
 }
+
+
+/* OpenShare R2.3 scoped border colors */
+html:is(.dark, [data-theme="dark"]) body .roadmap-visible-card-shell,
+html body.dark .roadmap-visible-card-shell {
+  border-color: #334155 !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-footer,
+html body.dark .project-card-v2-footer {
+  border-right-color: rgba(255, 255, 255, 0.09) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+  border-left-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+
+/* OpenShare R2.4 scoped readability */
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-footer [data-os-r24="member-fallback"],
+html body.dark .project-card-v2-footer [data-os-r24="member-fallback"] {
+  background-color: #253349 !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-footer [data-os-r24="member-fallback"] > span,
+html body.dark .project-card-v2-footer [data-os-r24="member-fallback"] > span {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-footer [data-os-r24="member-overflow"],
+html body.dark .project-card-v2-footer [data-os-r24="member-overflow"] {
+  background-color: #253349 !important;
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+html:is(.dark, [data-theme="dark"]) body .team-room-readable-v1 [data-os-r24="message-timestamp"],
+html body.dark .team-room-readable-v1 [data-os-r24="message-timestamp"] {
+  color: #a8b5c8 !important;
+  -webkit-text-fill-color: #a8b5c8 !important;
+}
+
+
+
+/* OpenShare ProjectCard V3A Mission Control */
+html body .project-card-v2-shell[data-os-pc-v3="mission"] {
+  border-radius: 18px !important;
+  border: 1px solid #e0e5ee !important;
+  background: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(30, 41, 59, .06) !important;
+  overflow: hidden;
+  min-width: 0;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] [data-os-pc-v3-accent] {
+  height: 3px !important;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] [data-os-pc-v3-body] {
+  padding: 20px !important;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-progress {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-progress > div:first-child > :last-child {
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 14px !important;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer {
+  background: transparent !important;
+  border-width: 1px 0 0 !important;
+  border-top-color: #e8ebf1 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 14px 20px !important;
+  backdrop-filter: none !important;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: none !important;
+}
+html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-state-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"],
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] {
+  background: radial-gradient(ellipse at top left, rgba(139,92,246,.09), transparent 55%), #141d2d !important;
+  border-color: #303d50 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22) !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-progress,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-progress {
+  background: transparent !important;
+  border: 0 !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue {
+  background: #1d283a !important;
+  border-color: transparent !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue-red,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue-red {
+  background: #38232e !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue-violet,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue-violet {
+  background: #29243e !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue-blue,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue-blue {
+  background: #1d2d44 !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer {
+  background: transparent !important;
+  border-top-color: rgba(255,255,255,.09) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body .project-card-v2-shell[data-os-pc-v3="mission"]:hover {
+    border-color: #bca9ee !important;
+    box-shadow: 0 10px 28px rgba(75, 51, 130, .12) !important;
+  }
+  html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"]:hover,
+  html body.dark .project-card-v2-shell[data-os-pc-v3="mission"]:hover {
+    border-color: #75629e !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
+  }
+}
+@media (hover: none) {
+  html body .project-card-v2-shell[data-os-pc-v3="mission"]:hover { transform: none !important; }
+}
+@media (max-width: 639px) {
+  html body .project-card-v2-shell[data-os-pc-v3="mission"] [data-os-pc-v3-body] { padding: 16px !important; }
+  html body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer { padding: 12px 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .project-card-v2-shell[data-os-pc-v3="mission"] { transition: none !important; transform: none !important; }
+}
+
+
+
+/* OpenShare ProjectCard V3D finishing touches */
+html:not(.dark):not([data-theme="dark"]) body:not(.dark) .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-cue:not(.project-card-v2-cue-red):not(.project-card-v2-cue-violet):not(.project-card-v2-cue-blue) {
+  background: #f6f4fc !important;
+}
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer button[data-os-pc-v3-sprint="true"],
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer button[data-os-pc-v3-sprint="true"] {
+  background: #342450 !important;
+  border-color: #66508a !important;
+  color: #c4b5fd !important;
+  -webkit-text-fill-color: #c4b5fd !important;
+}
+@media (hover: hover) and (pointer: fine) {
+html:is(.dark, [data-theme="dark"]) body .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer button[data-os-pc-v3-sprint="true"]:hover,
+html body.dark .project-card-v2-shell[data-os-pc-v3="mission"] .project-card-v2-footer button[data-os-pc-v3-sprint="true"]:hover {
+  background: #443060 !important;
+}
+}

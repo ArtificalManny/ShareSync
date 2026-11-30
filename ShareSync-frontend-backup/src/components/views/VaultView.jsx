@@ -730,7 +730,7 @@ export default function VaultView({ projectId, readOnly = false }) {
       : 0;
 
   return (
-    <div className="relative mx-auto max-w-[1500px] px-4 py-8 pb-32 sm:px-6 lg:px-10">
+    <div className="relative mx-auto max-w-[1500px] px-4 py-8 pb-32 sm:px-6 lg:px-10" data-mobile-r13-scope="vault">
       <style>
         {`
           .vault-upload-button {
@@ -849,6 +849,68 @@ export default function VaultView({ projectId, readOnly = false }) {
           }
         `}
       </style>
+      <style data-mobile-r13-style="vault">{`
+          /* OPENSHARE MOBILE DARK MODE R1.3 */
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="violet"] {
+            background: #30234f !important;
+            color: #e9ddff !important;
+            -webkit-text-fill-color: #e9ddff !important;
+            border-color: #9674d4 !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="cyan"] {
+            background: #10343f !important;
+            color: #b5f5ff !important;
+            -webkit-text-fill-color: #b5f5ff !important;
+            border-color: #3c8b9d !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="emerald"] {
+            background: #123b32 !important;
+            color: #b7f7d9 !important;
+            -webkit-text-fill-color: #b7f7d9 !important;
+            border-color: #438e72 !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="upgrade"] {
+            background: #30234f !important;
+            color: #f0e8ff !important;
+            -webkit-text-fill-color: #f0e8ff !important;
+            border-color: #9674d4 !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="neutral"] {
+            background: #243247 !important;
+            color: #dce7f5 !important;
+            -webkit-text-fill-color: #dce7f5 !important;
+            border-color: #62758d !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="secondary"],
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="files-stat"] {
+            color: #c3cfdf !important;
+            -webkit-text-fill-color: #c3cfdf !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="upgrade"]:hover:not(:disabled) {
+            background: #403064 !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="upgrade"]:focus-visible {
+            outline: 2px solid #c4b5fd !important;
+            outline-offset: 3px;
+          }
+
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="search"] {
+            background: transparent !important;
+            color: #f1f5f9 !important;
+            -webkit-text-fill-color: #f1f5f9 !important;
+            caret-color: #c4b5fd;
+            min-width: 0;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="search"]::placeholder {
+            color: #aebed2 !important;
+            -webkit-text-fill-color: #aebed2 !important;
+            opacity: 1 !important;
+          }
+          html.dark [data-mobile-r13-scope="vault"] [data-mobile-r13="search"]:focus-visible {
+            outline: 2px solid #c4b5fd !important;
+            outline-offset: 3px;
+          }
+      `}</style>
       {loading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center rounded-[2rem] bg-white/60 backdrop-blur-xl dark:bg-slate-950/50">
           <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-xl dark:border-white/[0.08] dark:bg-[#111113]">
@@ -878,16 +940,16 @@ export default function VaultView({ projectId, readOnly = false }) {
                   Files
                 </h2>
 
-                <span className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200">
+                <span className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200" data-mobile-r13="violet">
                   File Command
                 </span>
 
-                <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-700 dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-200">
+                <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-700 dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-200" data-mobile-r13="cyan">
                   Live Assets
                 </span>
               </div>
 
-              <p className="max-w-2xl text-sm font-medium leading-6 text-slate-600 dark:text-zinc-400">
+              <p className="max-w-2xl text-sm font-medium leading-6 text-slate-600 dark:text-zinc-400" data-mobile-r13="secondary">
                 Store, organize, preview, and move project assets from one clear source of truth.
               </p>
             </div>
@@ -895,7 +957,7 @@ export default function VaultView({ projectId, readOnly = false }) {
 
           <div className="grid grid-cols-3 gap-3 sm:min-w-[420px]">
             <div className="rounded-3xl border border-slate-200 bg-white/85 p-4 shadow-sm dark:border-white/[0.08] dark:bg-white/[0.05]">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500" data-mobile-r13="files-stat">
                 Files
               </div>
               <div className="mt-2 text-3xl font-black text-slate-950 dark:text-white">
@@ -934,19 +996,19 @@ export default function VaultView({ projectId, readOnly = false }) {
                   Storage Intelligence
                 </h3>
 
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-200">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-200" data-mobile-r13="emerald">
                   {Math.round(usagePercentage)}% Used
                 </span>
               </div>
 
-              <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+              <p className="text-xs font-medium text-slate-500 dark:text-zinc-400" data-mobile-r13="secondary">
                 Using {formatBytes(storageUsedBytes)} of {formatBytes(storageLimitBytes)}
               </p>
             </div>
 
             <button
               onClick={() => setIsUpgradeModalOpen(true)}
-              className="inline-flex items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 px-4 py-2 text-xs font-black text-violet-700 transition-all hover:-translate-y-0.5 hover:bg-violet-100 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200 dark:hover:bg-violet-500/20"
+              className="inline-flex items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 px-4 py-2 text-xs font-black text-violet-700 transition-all hover:-translate-y-0.5 hover:bg-violet-100 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-violet-200 dark:hover:bg-violet-500/20" data-mobile-r13="upgrade"
             >
               Upgrade Plan
             </button>
@@ -1006,7 +1068,7 @@ export default function VaultView({ projectId, readOnly = false }) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search files..."
+            placeholder="Search files..." data-mobile-r13="search"
             className="w-full min-w-[220px] bg-transparent text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-zinc-500 lg:w-72"
           />
         </div>
@@ -1021,12 +1083,12 @@ export default function VaultView({ projectId, readOnly = false }) {
                   <h3 className="text-sm font-black uppercase tracking-[0.18em] text-slate-700 dark:text-zinc-200">
                     Project Root
                   </h3>
-                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-zinc-400">
+                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-zinc-400" data-mobile-r13="neutral">
                     {rootFiles.length} file{rootFiles.length === 1 ? '' : 's'}
                   </span>
                 </div>
 
-                <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                <p className="text-xs font-medium text-slate-500 dark:text-zinc-400" data-mobile-r13="secondary">
                   Top-level files available to the project.
                 </p>
               </div>

@@ -1206,11 +1206,151 @@ export default function FlightpathView({
         className="mx-auto w-full max-w-[1680px] px-3 py-4 sm:px-6 sm:py-6 lg:px-10"
       >
         <section className="overflow-hidden rounded-[28px] border border-violet-200/80 sm:rounded-[32px] bg-white/88 shadow-[0_30px_90px_rgba(76,29,149,0.10)] backdrop-blur-xl dark:border-white/10 dark:bg-[#08111f]/90">
-          <div className="border-b border-slate-200/80 bg-gradient-to-r from-violet-50 via-white to-cyan-50 px-6 py-6 dark:border-white/10 dark:from-violet-500/10 dark:via-[#08111f] dark:to-cyan-500/10 lg:px-8">
+          <div data-mobile-flightpath-header="true" className="border-b border-slate-200/80 bg-gradient-to-r from-violet-50 via-white to-cyan-50 px-6 py-6 dark:border-white/10 dark:from-violet-500/10 dark:via-[#08111f] dark:to-cyan-500/10 lg:px-8">
+            <style data-mobile-flightpath-style="r14a">{`
+  /* OPENSHARE MOBILE DARK MODE R1.4A — FLIGHTPATH HEADER */
+  html.dark [data-mobile-flightpath-header="true"] {
+    background-color: #101827 !important;
+    background-image: none !important;
+    border-color: #334155 !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="badge"] {
+    background: #30264f !important;
+    border-color: #8b5cf6 !important;
+    color: #ede9fe !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="readonly"] {
+    background: #243247 !important;
+    border-color: #64748b !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="heading"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="stat-value"] {
+    color: #f8fafc !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="description"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="group-label"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="stat-label"] {
+    color: #cbd5e1 !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="toggle"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="zoom"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="group"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="stat"] {
+    background: #1e293b !important;
+    border-color: #64748b !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="group"] select {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    color-scheme: dark !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="group"] option {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="group"] svg {
+    color: #c4b5fd !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="toggle"] button:not([class~="bg-violet-600"]),
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="zoom"] button:not([class~="bg-violet-600"]) {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="toggle"] button[class~="bg-violet-600"],
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="zoom"] button[class~="bg-violet-600"] {
+    background: #6d28d9 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="toggle"] button:not([class~="bg-violet-600"]):hover,
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="zoom"] button:not([class~="bg-violet-600"]):hover {
+    background: #334155 !important;
+    color: #f8fafc !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="today"] {
+    background: #164052 !important;
+    border-color: #67e8f9 !important;
+    color: #a5f3fc !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] [data-mobile-flightpath-part="today"]:hover {
+    background: #15546a !important;
+    color: #ecfeff !important;
+  }
+  html.dark [data-mobile-flightpath-header="true"] button:focus-visible,
+  html.dark [data-mobile-flightpath-header="true"] select:focus-visible {
+    outline: 2px solid #c4b5fd !important;
+    outline-offset: 2px !important;
+  }
+  /* END OPENSHARE MOBILE DARK MODE R1.4A */
+`}</style>
+            <style data-mobile-fp-r14b-style="true">{`
+  /* OPENSHARE MOBILE DARK MODE R1.4B — MOBILE TIMELINE */
+  html.dark [data-mobile-fp-r14b="surface"] {
+    background: #101827 !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="range-row"] {
+    border-color: #475569 !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="range-label"] {
+    color: #c4b5fd !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="range-value"],
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="group-title"],
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="move-title"] {
+    color: #f8fafc !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="group-caption"],
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="move-date"],
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="chevron"] {
+    color: #cbd5e1 !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="move-count"] {
+    background: #30264f !important;
+    color: #ede9fe !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="group-count"] {
+    background: #253348 !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 0 0 1px #64748b !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="card"] {
+    background: #1e293b !important;
+    border-color: #64748b !important;
+    box-shadow: none !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="card"]:focus-visible {
+    outline: 2px solid #c4b5fd !important;
+    outline-offset: 2px !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="status"] {
+    background: #334155 !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="status"][class~="bg-cyan-50"] {
+    background: #164052 !important;
+    color: #a5f3fc !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="status"][class~="bg-violet-50"] {
+    background: #30264f !important;
+    color: #ede9fe !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="status"][class~="bg-amber-50"] {
+    background: #422f16 !important;
+    color: #fde68a !important;
+  }
+  html.dark [data-mobile-fp-r14b="surface"] [data-mobile-fp-r14b="status"][class~="bg-emerald-50"] {
+    background: #123b32 !important;
+    color: #b7f7d9 !important;
+  }
+  /* END OPENSHARE MOBILE DARK MODE R1.4B */
+`}</style>
             <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-violet-700 dark:border-violet-400/20 dark:bg-white/5 dark:text-violet-300">
+                  <span data-mobile-flightpath-part="badge" className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-violet-700 dark:border-violet-400/20 dark:bg-white/5 dark:text-violet-300">
                     <Route className="h-3.5 w-3.5" />
                     <span className="md:hidden">
                       {mobileView === "timeline"
@@ -1223,17 +1363,17 @@ export default function FlightpathView({
                   </span>
 
                   {readOnly ? (
-                    <span className="rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
+                    <span data-mobile-flightpath-part="readonly" className="rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
                       View only
                     </span>
                   ) : null}
                 </div>
 
-                <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+                <h2 data-mobile-flightpath-part="heading" className="mt-3 text-3xl font-black tracking-tight text-slate-950 dark:text-white sm:text-4xl">
                   Flightpath
                 </h2>
 
-                <p className="mt-2 max-w-3xl text-sm font-medium leading-6 text-slate-600 dark:text-zinc-400">
+                <p data-mobile-flightpath-part="description" className="mt-2 max-w-3xl text-sm font-medium leading-6 text-slate-600 dark:text-zinc-400">
                   <span className="md:hidden">
                     See Moves across time toward milestones.
                   </span>
@@ -1245,7 +1385,7 @@ export default function FlightpathView({
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center xl:justify-end">
-                <div className="grid grid-cols-2 rounded-2xl border border-violet-200 bg-white/85 p-1 shadow-sm dark:border-violet-400/20 dark:bg-white/5 md:hidden">
+                <div data-mobile-flightpath-part="toggle" className="grid grid-cols-2 rounded-2xl border border-violet-200 bg-white/85 p-1 shadow-sm dark:border-violet-400/20 dark:bg-white/5 md:hidden">
                   <button
                     type="button"
                     onClick={() =>
@@ -1275,10 +1415,10 @@ export default function FlightpathView({
                   </button>
                 </div>
 
-                <label className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white/85 px-3 py-2 shadow-sm dark:border-white/10 dark:bg-white/5">
+                <label data-mobile-flightpath-part="group" className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white/85 px-3 py-2 shadow-sm dark:border-white/10 dark:bg-white/5">
                   <Layers3 className="h-4 w-4 text-violet-500" />
 
-                  <span className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
+                  <span data-mobile-flightpath-part="group-label" className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
                     Group
                   </span>
 
@@ -1300,7 +1440,7 @@ export default function FlightpathView({
                   </select>
                 </label>
 
-                <div className={`${mobileView === "gantt" ? "inline-flex" : "hidden"} rounded-2xl border border-slate-200 bg-white/85 p-1 shadow-sm dark:border-white/10 dark:bg-white/5 md:inline-flex`}>
+                <div data-mobile-flightpath-part="zoom" className={`${mobileView === "gantt" ? "inline-flex" : "hidden"} rounded-2xl border border-slate-200 bg-white/85 p-1 shadow-sm dark:border-white/10 dark:bg-white/5 md:inline-flex`}>
                   {Object.entries(
                     ZOOM_LEVELS
                   ).map(([value, config]) => (
@@ -1326,7 +1466,7 @@ export default function FlightpathView({
                   onClick={() =>
                     scrollToToday("smooth")
                   }
-                  className={`${mobileView === "gantt" ? "inline-flex" : "hidden"} items-center justify-center gap-2 rounded-2xl border border-cyan-200 bg-cyan-50 px-4 py-2.5 text-xs font-black text-cyan-800 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-200 md:inline-flex`}
+                  data-mobile-flightpath-part="today" className={`${mobileView === "gantt" ? "inline-flex" : "hidden"} items-center justify-center gap-2 rounded-2xl border border-cyan-200 bg-cyan-50 px-4 py-2.5 text-xs font-black text-cyan-800 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-cyan-400/20 dark:bg-cyan-500/10 dark:text-cyan-200 md:inline-flex`}
                 >
                   <Crosshair className="h-4 w-4" />
                   Today
@@ -1335,8 +1475,8 @@ export default function FlightpathView({
             </div>
 
             <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-              <div className="rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-3 text-center sm:px-4 sm:text-left dark:border-white/10 dark:bg-white/5">
-                <p className="text-[8px] font-black uppercase tracking-[0.08em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
+              <div data-mobile-flightpath-part="stat" className="rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-3 text-center sm:px-4 sm:text-left dark:border-white/10 dark:bg-white/5">
+                <p data-mobile-flightpath-part="stat-label" className="text-[8px] font-black uppercase tracking-[0.08em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
                   <span className="sm:hidden">
                     Moves
                   </span>
@@ -1344,13 +1484,13 @@ export default function FlightpathView({
                     Dated Moves
                   </span>
                 </p>
-                <p className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
+                <p data-mobile-flightpath-part="stat-value" className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
                   {datedMoveCount}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-3 text-center sm:px-4 sm:text-left dark:border-white/10 dark:bg-white/5">
-                <p className="text-[8px] font-black uppercase tracking-[0.08em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
+              <div data-mobile-flightpath-part="stat" className="rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-3 text-center sm:px-4 sm:text-left dark:border-white/10 dark:bg-white/5">
+                <p data-mobile-flightpath-part="stat-label" className="text-[8px] font-black uppercase tracking-[0.08em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
                   <span className="sm:hidden">
                     Due
                   </span>
@@ -1358,13 +1498,13 @@ export default function FlightpathView({
                     Due-only markers
                   </span>
                 </p>
-                <p className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
+                <p data-mobile-flightpath-part="stat-value" className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
                   {dueOnlyCount}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-3 text-center sm:px-4 sm:text-left dark:border-white/10 dark:bg-white/5">
-                <p className="text-[8px] font-black uppercase tracking-[0.08em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
+              <div data-mobile-flightpath-part="stat" className="rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-3 text-center sm:px-4 sm:text-left dark:border-white/10 dark:bg-white/5">
+                <p data-mobile-flightpath-part="stat-label" className="text-[8px] font-black uppercase tracking-[0.08em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
                   <span className="sm:hidden">
                     Milestones
                   </span>
@@ -1372,7 +1512,7 @@ export default function FlightpathView({
                     Dated milestones
                   </span>
                 </p>
-                <p className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
+                <p data-mobile-flightpath-part="stat-value" className="mt-1 text-2xl font-black text-slate-950 dark:text-white">
                   {milestonePoints.length}
                 </p>
               </div>
@@ -1381,14 +1521,14 @@ export default function FlightpathView({
 
             {localMoves.length > 0 &&
             mobileView === "timeline" ? (
-              <div className="bg-gradient-to-b from-white via-violet-50/35 to-cyan-50/30 px-4 py-5 dark:from-[#08111f] dark:via-violet-500/[0.035] dark:to-cyan-500/[0.025] md:hidden">
-                <div className="flex items-end justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
+              <div data-mobile-fp-r14b="surface" className="bg-gradient-to-b from-white via-violet-50/35 to-cyan-50/30 px-4 py-5 dark:from-[#08111f] dark:via-violet-500/[0.035] dark:to-cyan-500/[0.025] md:hidden">
+                <div data-mobile-fp-r14b="range-row" className="flex items-end justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-violet-600 dark:text-violet-300">
+                    <p data-mobile-fp-r14b="range-label" className="text-[10px] font-black uppercase tracking-[0.2em] text-violet-600 dark:text-violet-300">
                       Timeline range
                     </p>
 
-                    <p className="mt-1 text-sm font-black text-slate-900 dark:text-white">
+                    <p data-mobile-fp-r14b="range-value" className="mt-1 text-sm font-black text-slate-900 dark:text-white">
                       {formatShortDate(
                         timelineRange.start
                       )}{" "}
@@ -1399,7 +1539,7 @@ export default function FlightpathView({
                     </p>
                   </div>
 
-                  <span className="shrink-0 rounded-full bg-violet-100 px-3 py-1 text-[10px] font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                  <span data-mobile-fp-r14b="move-count" className="shrink-0 rounded-full bg-violet-100 px-3 py-1 text-[10px] font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                     {localMoves.length} Moves
                   </span>
                 </div>
@@ -1412,11 +1552,11 @@ export default function FlightpathView({
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-black uppercase tracking-[0.14em] text-slate-700 dark:text-zinc-200">
+                          <p data-mobile-fp-r14b="group-title" className="truncate text-xs font-black uppercase tracking-[0.14em] text-slate-700 dark:text-zinc-200">
                             {group.label}
                           </p>
 
-                          <p className="mt-0.5 text-[10px] font-semibold text-slate-400 dark:text-zinc-500">
+                          <p data-mobile-fp-r14b="group-caption" className="mt-0.5 text-[10px] font-semibold text-slate-400 dark:text-zinc-500">
                             {groupBy === "milestone"
                               ? String(
                                   group.label || ""
@@ -1428,7 +1568,7 @@ export default function FlightpathView({
                           </p>
                         </div>
 
-                        <span className="grid h-7 min-w-7 place-items-center rounded-full bg-white px-2 text-[10px] font-black text-slate-600 shadow-sm ring-1 ring-slate-200 dark:bg-white/5 dark:text-zinc-300 dark:ring-white/10">
+                        <span data-mobile-fp-r14b="group-count" className="grid h-7 min-w-7 place-items-center rounded-full bg-white px-2 text-[10px] font-black text-slate-600 shadow-sm ring-1 ring-slate-200 dark:bg-white/5 dark:text-zinc-300 dark:ring-white/10">
                           {group.moves.length}
                         </span>
                       </div>
@@ -1485,7 +1625,7 @@ export default function FlightpathView({
                               onClick={() =>
                                 handleOpenMove(move)
                               }
-                              className="relative w-full rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 text-left shadow-sm transition active:scale-[0.99] dark:border-white/10 dark:bg-white/[0.045]"
+                              data-mobile-fp-r14b="card" className="relative w-full rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 text-left shadow-sm transition active:scale-[0.99] dark:border-white/10 dark:bg-white/[0.045]"
                             >
                               <span
                                 aria-hidden="true"
@@ -1493,13 +1633,13 @@ export default function FlightpathView({
                               />
 
                               <div className="flex items-start justify-between gap-3">
-                                <span className="min-w-0 flex-1 text-sm font-black leading-5 text-slate-900 dark:text-white">
+                                <span data-mobile-fp-r14b="move-title" className="min-w-0 flex-1 text-sm font-black leading-5 text-slate-900 dark:text-white">
                                   {title}
                                 </span>
 
                                 <span
                                   aria-hidden="true"
-                                  className="shrink-0 text-xl leading-5 text-slate-300 dark:text-zinc-600"
+                                  data-mobile-fp-r14b="chevron" className="shrink-0 text-xl leading-5 text-slate-300 dark:text-zinc-600"
                                 >
                                   ›
                                 </span>
@@ -1507,12 +1647,12 @@ export default function FlightpathView({
 
                               <div className="mt-2 flex flex-wrap items-center gap-2">
                                 <span
-                                  className={`rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-[0.10em] ${meta.pill}`}
+                                  data-mobile-fp-r14b="status" className={`rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-[0.10em] ${meta.pill}`}
                                 >
                                   {meta.label}
                                 </span>
 
-                                <span className="text-[10px] font-bold text-slate-500 dark:text-zinc-400">
+                                <span data-mobile-fp-r14b="move-date" className="text-[10px] font-bold text-slate-500 dark:text-zinc-400">
                                   {dateLabel}
                                 </span>
                               </div>

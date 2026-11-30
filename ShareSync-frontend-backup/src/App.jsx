@@ -20,6 +20,7 @@ import {
 // ⭐ PERFORMANCE: Only load heavy contexts AFTER authentication
 import Navbar from "./components/Navbar";
 import ResponsiveLayout from "./components/layout/ResponsiveLayout";
+import { MobileUtilitiesProvider } from "./components/layout/MobileUtilitiesContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ToastProvider as OldToastProvider } from "./context/ToastContext";
 import ToastProvider, { ToastHost } from "./components/ui/toast.jsx";
@@ -594,7 +595,7 @@ function AppRoutes() {
   }
 
   return (
-    <>
+    <MobileUtilitiesProvider active={showMobileChrome}>
       {showDesktopChrome && (
         <>
           <SidebarToggle
@@ -961,7 +962,7 @@ function AppRoutes() {
       )}
 
       <ToastHost />
-    </>
+    </MobileUtilitiesProvider>
   );
 }
 

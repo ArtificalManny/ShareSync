@@ -1,7 +1,9 @@
 // src/components/layout/MobileHeader.jsx
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Search, X } from 'lucide-react';
+import { Ellipsis, MessageSquarePlus, Search, Sparkles, X } from 'lucide-react';
+import { useMobileUtilities } from './MobileUtilitiesContext';
+import MobileFloatingMessages from './MobileFloatingMessages';
 import NotificationsBell from '../notifications/NotificationsBell';
 import OpenShareLogo from '../ui/OpenShareLogo';
 
@@ -22,11 +24,48 @@ function getPageTitle(pathname) {
 
 export default function MobileHeader({
   onSearchPress,
+  unreadCount = 0,
   className = '',
 }) {
   const location = useLocation();
   const navigate = useNavigate();
   const title = getPageTitle(location.pathname);
+  const utilities = useMobileUtilities();
+  const [utilitiesOpen, setUtilitiesOpen] = useState(false);
+  const utilityTriggerRef = useRef(null);
+  const utilityPanelRef = useRef(null);
+  const managed = Boolean(utilities?.active);
+
+  useEffect(() => { setUtilitiesOpen(false); }, [location.key, managed]);
+  useEffect(() => {
+    if (!utilitiesOpen) return undefined;
+    const outside = event => {
+      if (!utilityTriggerRef.current?.contains(event.target) &&
+          !utilityPanelRef.current?.contains(event.target)) setUtilitiesOpen(false);
+    };
+    const escape = event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setUtilitiesOpen(false);
+      utilityTriggerRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('focusin', outside, true);
+    document.addEventListener('keydown', escape, true);
+    return () => {
+      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('focusin', outside, true);
+      document.removeEventListener('keydown', escape, true);
+    };
+  }, [utilitiesOpen]);
+
+  const activateUtility = name => {
+    const action = utilities?.actions[name]?.action;
+    if (!action) return;
+    setUtilitiesOpen(false);
+    action();
+  };
+  const unreadText = unreadCount > 99 ? '99+' : String(unreadCount);
 
   // mobile-unified-search-v1
   // Mobile Search is a native entry point into the exact same /search
@@ -36,6 +75,7 @@ export default function MobileHeader({
   const [mobileSearchQuery, setMobileSearchQuery] = useState('');
 
   const openMobileSearch = () => {
+    setUtilitiesOpen(false);
     const currentQuery =
       location.pathname === '/search'
         ? new URLSearchParams(location.search).get('q') || ''
@@ -67,9 +107,10 @@ export default function MobileHeader({
   // Do not clip it inside the frosted header shell.
   return (
     <header
+      data-mobile-utilities-managed={managed ? "true" : undefined}
       className={`
         openshare-mobile-header
-        sticky top-0 z-[70] overflow-visible md:hidden
+        sticky top-0 z-[70] overflow-visible min-[901px]:hidden
         border-b text-slate-900 dark:text-white
         ${className}
       `}
@@ -181,7 +222,7 @@ export default function MobileHeader({
               </h1>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={openMobileSearch}
@@ -211,17 +252,116 @@ export default function MobileHeader({
                   anchorClassName="!fixed !left-1/2 !right-auto !top-[calc(env(safe-area-inset-top,0px)+66px)] !z-[9999] !-translate-x-1/2 !mt-0"
                 />
               </div>
+              {managed && (
+                <button type="button" ref={utilityTriggerRef}
+                  data-mobile-utilities-trigger="true" className="os-mobile-utility-trigger"
+                  aria-label={unreadCount > 0 ? `Utilities, ${unreadCount} unread messages` : 'Utilities'}
+                  aria-expanded={utilitiesOpen} aria-controls={utilitiesOpen ? 'os-mobile-utilities-panel' : undefined}
+                  onClick={() => setUtilitiesOpen(open => !open)}>
+                  {utilitiesOpen ? <X size={21} aria-hidden="true" /> : <Ellipsis size={21} aria-hidden="true" />}
+                  {unreadCount > 0 && <span className="os-mobile-utility-badge os-mobile-utility-trigger-badge" aria-hidden="true">{unreadText}</span>}
+                </button>
+              )}
             </div>
           </div>
+        )}
+        {managed && utilitiesOpen && !mobileSearchOpen && (
+          <section ref={utilityPanelRef} id="os-mobile-utilities-panel" aria-label="Mobile utilities"
+            data-mobile-utilities-panel="true" className="os-mobile-utility-panel">
+            <MobileFloatingMessages variant="utility" unreadCount={unreadCount} onActivate={() => {
+              utilityTriggerRef.current?.focus();
+              setUtilitiesOpen(false);
+            }} />
+            {utilities.actions.ai && <button type="button" data-mobile-utility-action="ai" className="os-mobile-utility-row"
+              onClick={() => activateUtility('ai')}><Sparkles size={20} aria-hidden="true" /><span>AI Coach</span></button>}
+            {utilities.actions.feedback && <button type="button" data-mobile-utility-action="feedback" className="os-mobile-utility-row"
+              onClick={() => activateUtility('feedback')}><MessageSquarePlus size={20} aria-hidden="true" /><span>Feedback</span></button>}
+          </section>
         )}
       </div>
 
       <style>{`
+        /* R2.1: in-flow utility disclosure, no overlay over project content. */
+        @media (max-width: 900px) {
+          .openshare-mobile-header[data-mobile-utilities-managed="true"] {
+            flex-shrink: 0 !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-trigger,
+          .openshare-mobile-header .os-mobile-utility-row {
+            box-sizing: border-box !important;
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
+            gap: 10px !important;
+            border: 1px solid #cbd5e1 !important;
+            background: #f8fafc !important;
+            color: #334155 !important;
+            -webkit-text-fill-color: #334155 !important;
+            border-radius: 12px !important;
+            box-shadow: none !important;
+            transform: none !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-trigger {
+            width: 44px !important; min-width: 44px !important;
+            height: 44px !important; min-height: 44px !important;
+            padding: 0 !important; justify-content: center !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-panel {
+            position: static !important;
+            display: flex !important; flex-direction: column !important;
+            gap: 6px !important; margin: 0 12px 8px !important;
+            padding: 8px !important; max-height: min(200px, 42dvh) !important;
+            overflow-y: auto !important; overscroll-behavior: contain;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 14px !important; background: #fff !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-row {
+            width: 100% !important; min-width: 0 !important;
+            min-height: 44px !important; height: auto !important;
+            padding: 8px 12px !important; text-align: left !important;
+            font-size: 14px !important; line-height: 20px !important;
+            font-weight: 600 !important; justify-content: flex-start !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-row > svg,
+          .openshare-mobile-header .os-mobile-utility-trigger > svg {
+            flex: 0 0 auto !important; color: inherit !important;
+            stroke: currentColor !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-badge {
+            display: inline-flex !important; align-items: center !important;
+            justify-content: center !important; margin-left: auto !important;
+            min-width: 20px !important; min-height: 20px !important;
+            padding: 0 4px !important; border-radius: 999px !important;
+            font-size: 10px !important; line-height: 16px !important;
+            font-weight: 700 !important; background: #6d28d9 !important;
+            color: #fff !important; -webkit-text-fill-color: #fff !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-trigger-badge {
+            position: absolute !important; right: -4px !important; top: -4px !important;
+          }
+          html.dark .openshare-mobile-header .os-mobile-utility-trigger,
+          html.dark .openshare-mobile-header .os-mobile-utility-row {
+            border-color: #475569 !important; background: #25213b !important;
+            color: #f8fafc !important; -webkit-text-fill-color: #f8fafc !important;
+          }
+          html.dark .openshare-mobile-header .os-mobile-utility-panel {
+            border-color: #475569 !important; background: #182233 !important;
+          }
+          .openshare-mobile-header .os-mobile-utility-trigger:focus-visible,
+          .openshare-mobile-header .os-mobile-utility-row:focus-visible {
+            outline: 2px solid #7c3aed !important; outline-offset: -3px !important;
+          }
+          html.dark .openshare-mobile-header .os-mobile-utility-trigger:focus-visible,
+          html.dark .openshare-mobile-header .os-mobile-utility-row:focus-visible {
+            outline-color: #c4b5fd !important;
+          }
+        }
         /* mobile-search-single-row-v4
            Keep the native mobile Search header to exactly one row.
            Some broader form layout rule is winning inside WKWebView,
            so explicitly own the two-column geometry here. */
-        @media (max-width: 767px) {
+        @media (max-width: 900px) {
           .openshare-mobile-search-form {
             display: grid !important;
             grid-template-columns: minmax(0, 1fr) 42px !important;
@@ -275,7 +415,7 @@ export default function MobileHeader({
            WKWebView can still zoom a focused search input when a broader
            form rule wins the cascade. Guarantee a true 16px computed size
            and prevent transforms on this one native-app search control. */
-        @media (max-width: 767px) {
+        @media (max-width: 900px) {
           .openshare-mobile-search-input {
             font-size: 16px !important;
             line-height: 20px !important;
@@ -285,8 +425,33 @@ export default function MobileHeader({
           }
         }
 
+        /* Mobile navigation R1.5D-B2: align shell visibility and search colors. */
+        @media (max-width: 900px) {
+          [data-mobile-app-shell="true"] .openshare-mobile-header {
+            display: block !important;
+          }
+          html.dark [data-mobile-app-shell="true"] .openshare-mobile-header .openshare-mobile-search-form {
+            background: #0f1014 !important;
+          }
+          html.dark [data-mobile-app-shell="true"] .openshare-mobile-header .openshare-mobile-search-field {
+            background: #101827 !important;
+            border-color: #64748b !important;
+          }
+          html.dark [data-mobile-app-shell="true"] .openshare-mobile-header .openshare-mobile-search-input {
+            background: #101827 !important;
+            color: #f8fafc !important;
+            -webkit-text-fill-color: #f8fafc !important;
+            caret-color: #f8fafc !important;
+          }
+          html.dark [data-mobile-app-shell="true"] .openshare-mobile-header .openshare-mobile-search-input::placeholder {
+            color: #aebed2 !important;
+            -webkit-text-fill-color: #aebed2 !important;
+            opacity: 1 !important;
+          }
+        }
+
         /* openshare-mobile-header-refinement-v1 */
-        @media (max-width: 767px) {
+        @media (max-width: 900px) {
           .openshare-mobile-header {
             background: rgba(248, 250, 252, 0.72) !important;
             border-bottom-color: rgba(148, 163, 184, 0.16) !important;

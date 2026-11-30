@@ -4,6 +4,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import MobileBottomNav from './MobileBottomNav';
 import MobileHeader from './MobileHeader';
 import MobileFloatingMessages from './MobileFloatingMessages';
+import { useMobileUtilities } from './MobileUtilitiesContext';
 
 export default function ResponsiveLayout({
   children,
@@ -15,6 +16,7 @@ export default function ResponsiveLayout({
   forceMobile = false,
 }) {
   const { isMobile } = useMediaQuery();
+  const utilities = useMobileUtilities();
   const showMobileUI = forceMobile || isMobile;
 
   const handleSearch = useCallback(() => {
@@ -48,7 +50,7 @@ export default function ResponsiveLayout({
         {children}
       </main>
 
-      <MobileFloatingMessages unreadCount={unreadCount} />
+      {!utilities?.active && <MobileFloatingMessages unreadCount={unreadCount} />}
 
       <MobileBottomNav onCreatePress={onCreatePress} />
     </div>
