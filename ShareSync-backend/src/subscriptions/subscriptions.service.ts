@@ -306,22 +306,27 @@ export class SubscriptionsService {
     if (!subscription) {
       const freeLimits = PLAN_CONFIGS[SubscriptionPlan.FREE].limits;
 
-      subscription = await this.subscriptionModel.create({
-        userId: new Types.ObjectId(userId),
-        plan: SubscriptionPlan.FREE,
-        status: SubscriptionStatus.ACTIVE,
-        billingInterval: BillingInterval.MONTHLY,
-        usage: {
-          projects: 0,
-          storage: 0,
-          aiCalls: 0,
-          aiCallsThisMonth: 0,
-        },
-        limits: freeLimits,
-        activeMembers: 1,
-      });
-
-      this.logger.log(`Created free subscription for user ${userId}`);
+      try {
+        subscription = await this.subscriptionModel.create({
+          userId: new Types.ObjectId(userId),
+          plan: SubscriptionPlan.FREE,
+          status: SubscriptionStatus.ACTIVE,
+          billingInterval: BillingInterval.MONTHLY,
+          usage: {
+            projects: 0,
+            storage: 0,
+            aiCalls: 0,
+            aiCallsThisMonth: 0,
+          },
+          limits: freeLimits,
+          activeMembers: 1,
+        });
+        this.logger.log(`Created free subscription for user ${userId}`);
+      } catch (error: any) {
+        if (error?.code !== 11000 || error?.keyPattern?.userId !== 1) throw error;
+        subscription = await this.subscriptionModel.findOne({ userId: new Types.ObjectId(userId) });
+        if (!subscription) throw error;
+      }
     }
 
     return subscription;
