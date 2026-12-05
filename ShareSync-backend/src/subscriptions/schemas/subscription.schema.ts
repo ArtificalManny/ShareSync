@@ -133,7 +133,7 @@ export class Subscription {
   // OWNERSHIP
   // ─────────────────────────────────────────────────────────────────────────────
 
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true, index: true })
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
   userId: Types.ObjectId;
 
   @Prop({ type: Types.ObjectId, ref: 'Organization', index: true })
@@ -156,10 +156,10 @@ export class Subscription {
   // STRIPE INTEGRATION
   // ─────────────────────────────────────────────────────────────────────────────
 
-  @Prop({ type: String, index: true })
+  @Prop({ type: String })
   stripeCustomerId?: string;
 
-  @Prop({ type: String, index: true })
+  @Prop({ type: String })
   stripeSubscriptionId?: string;
 
   @Prop({ type: String })
@@ -346,7 +346,7 @@ SubscriptionSchema.index({ stripeSubscriptionId: 1 }, { sparse: true });
 // subscription record.
 SubscriptionSchema.index(
   { appleOriginalTransactionId: 1 },
-  { unique: true, sparse: true },
+  { name: 'uniq_subscriptions_apple_original_transaction_id', unique: true, sparse: true },
 );
 
 SubscriptionSchema.index({ plan: 1, status: 1 });
